@@ -1,0 +1,930 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nabila Julianti | Teknik Komputer &amp; Jaringan</title>
+<meta name="description" content="CV Nabila Julianti, Teknik Komputer dan Jaringan (TKJ).">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#eaf0f5;
+  --kartu:#ffffff;
+  --tinta:#0e1726;
+  --redup:#546075;
+  --garis:#d3dce6;
+  --jingga:#ff6a1a;
+  --toska:#0fb5a6;
+  --gelap:#0f1720;
+  --isi:'Sora','Segoe UI',Arial,sans-serif;
+  --mono:'JetBrains Mono',Consolas,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:var(--isi);background:var(--bg);color:var(--tinta);line-height:1.7;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--jingga);outline-offset:3px}
+
+/* BAR ATAS */
+.bar{
+  position:fixed;top:0;left:0;right:0;z-index:50;height:64px;padding:0 5vw;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(234,240,245,.8);backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(14,23,38,.08);
+}
+.logo{font:700 .95rem var(--mono);text-decoration:none}
+.logo b{color:var(--jingga)}
+.logo i{
+  display:inline-block;width:8px;height:16px;background:var(--tinta);
+  vertical-align:-2px;margin-left:3px;animation:kedip 1s steps(1) infinite
+}
+@keyframes kedip{50%{opacity:0}}
+.bar nav{display:flex;gap:4px}
+.bar nav a{
+  text-decoration:none;font-size:.86rem;font-weight:500;
+  padding:7px 14px;border-radius:8px;transition:background .2s,color .2s
+}
+.bar nav a:hover{background:var(--tinta);color:#fff}
+
+/* HERO */
+.hero{
+  position:relative;min-height:100svh;padding:110px 5vw 70px;
+  display:grid;grid-template-columns:1.15fr .85fr;gap:40px;
+  align-items:start;overflow:hidden;max-width:none
+}
+#jaring{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.hero>*:not(canvas){position:relative;z-index:1}
+.lencana{
+  display:inline-flex;align-items:center;gap:10px;background:var(--kartu);
+  border:1px solid var(--garis);padding:7px 16px 7px 12px;
+  border-radius:99px;font:500 .82rem var(--mono)
+}
+.led{
+  width:10px;height:10px;border-radius:50%;background:#2ee66b;
+  box-shadow:0 0 8px #2ee66b;animation:kelip 1.4s infinite
+}
+@keyframes kelip{50%{opacity:.25}}
+.teks{align-self:center;padding-top:6vh}
+.salam{margin:26px 0 6px;color:var(--redup)}
+h1{
+  font:800 clamp(2.8rem,8vw,6.6rem)/.98 var(--isi);
+  letter-spacing:-.05em;min-height:2em
+}
+h1 span{display:block}
+h1 span:last-child{color:var(--jingga)}
+.peran{
+  margin-top:16px;font:500 clamp(.95rem,1.6vw,1.1rem) var(--mono);
+  color:var(--toska)
+}
+.pengantar{margin-top:18px;max-width:48ch;color:var(--redup);font-size:1.05rem}
+.aksi{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px}
+.btn{
+  font:600 .92rem var(--isi);text-decoration:none;cursor:pointer;
+  padding:13px 26px;border-radius:12px;border:2px solid var(--tinta);
+  color:var(--tinta);background:transparent;
+  transition:background .2s,color .2s,transform .15s,box-shadow .2s
+}
+.btn:hover{background:var(--tinta);color:#fff}
+.btn.isi{background:var(--jingga);border-color:var(--jingga);color:#fff}
+.btn.isi:hover{
+  background:var(--tinta);border-color:var(--tinta);
+  box-shadow:0 8px 20px rgba(14,23,38,.25)
+}
+.btn:active{transform:scale(.96)}
+
+/* ID CARD */
+.sisi-kartu{--tali:200px;display:flex;justify-content:center;padding-top:var(--tali);margin-top:-50px}
+.gantung{
+  position:relative;width:min(100%,290px);
+  transform-origin:50% calc(var(--tali) * -1);
+  animation:ayun 5.5s ease-in-out infinite alternate
+}
+.gantung:hover{animation-duration:2.4s}
+@keyframes ayun{
+  from{transform:rotate(-4.5deg)}
+  to{transform:rotate(4.5deg)}
+}
+.tali{
+  position:absolute;left:50%;bottom:calc(100% - 6px);width:16px;
+  height:calc(var(--tali) + 30px);transform:translateX(-50%);
+  background:repeating-linear-gradient(180deg,var(--jingga) 0 10px,#ff8a4d 10px 20px)
+}
+.jepit{
+  position:absolute;left:50%;top:-12px;width:44px;height:22px;
+  transform:translateX(-50%);background:#9aa6b6;border-radius:6px;
+  z-index:3;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)
+}
+.id{
+  background:var(--kartu);border-radius:24px;overflow:hidden;
+  box-shadow:0 30px 60px rgba(14,23,38,.28),0 0 0 1px var(--garis)
+}
+.id-atas{
+  background:var(--tinta);color:#fff;padding:26px 22px 14px;
+  font:500 .76rem var(--mono);display:flex;justify-content:space-between;
+  letter-spacing:.08em
+}
+.id-atas b{color:var(--jingga)}
+.id-isi{padding:22px 22px 18px;text-align:center}
+.foto{
+  width:170px;height:170px;margin:0 auto 16px;border-radius:50%;
+  overflow:hidden;background:#d9e4ee;border:4px solid var(--toska)
+}
+.foto img{width:100%;height:100%;object-fit:cover;display:block}
+.id h2{font:700 1.3rem/1.2 var(--isi);letter-spacing:-.03em}
+.id .jurusan{font:500 .78rem var(--mono);color:var(--toska);margin-top:6px}
+.lampu{display:flex;justify-content:center;gap:8px;margin:16px 0 4px}
+.lampu i{
+  width:10px;height:10px;border-radius:50%;background:#2ee66b;
+  box-shadow:0 0 6px #2ee66b;animation:kelip 1.2s infinite
+}
+.lampu i:nth-child(2){
+  animation-delay:.3s;background:var(--jingga);
+  box-shadow:0 0 6px var(--jingga)
+}
+.lampu i:nth-child(3){animation-delay:.6s}
+.lampu i:nth-child(4){
+  animation-delay:.9s;background:var(--jingga);
+  box-shadow:0 0 6px var(--jingga)
+}
+.kode{
+  height:34px;margin:14px 22px 22px;
+  background:repeating-linear-gradient(90deg,var(--tinta) 0 2px,transparent 2px 5px,var(--tinta) 5px 6px,transparent 6px 10px,var(--tinta) 10px 13px,transparent 13px 15px);
+  opacity:.85
+}
+
+/* BAGIAN UMUM */
+section{max-width:1200px;margin:0 auto;padding:100px 5vw 20px}
+.label{font:500 .85rem var(--mono);color:var(--jingga);margin-bottom:10px}
+h2.judul{
+  font:800 clamp(1.9rem,4.4vw,3rem)/1.08 var(--isi);
+  letter-spacing:-.045em;margin-bottom:40px
+}
+.rv{
+  opacity:0;transform:translateY(28px);
+  transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1);
+  transition-delay:var(--d,0ms)
+}
+.rv.tampil{opacity:1;transform:none}
+
+/* TENTANG + TERMINAL */
+.dua{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
+.terminal{
+  background:var(--gelap);border-radius:18px;overflow:hidden;
+  box-shadow:0 24px 50px rgba(14,23,38,.25)
+}
+.terminal .kepala{
+  display:flex;gap:7px;align-items:center;padding:13px 16px;
+  background:#18222f;font:500 .75rem var(--mono);color:#8b98aa
+}
+.terminal .kepala i{width:11px;height:11px;border-radius:50%;background:#ff5f57}
+.terminal .kepala i:nth-child(2){background:#febc2e}
+.terminal .kepala i:nth-child(3){background:#28c840}
+.terminal .kepala span{margin-left:10px}
+#layar{
+  height:290px;padding:18px 20px;font:400 .84rem/1.75 var(--mono);
+  color:#d6e2ee;overflow:hidden;white-space:pre-wrap;word-break:break-all
+}
+#layar .p{color:var(--jingga)}
+#layar .ok{color:#2ee66b}
+#layar .r{color:#8b98aa}
+#layar .k::after{
+  content:"";display:inline-block;width:8px;height:15px;
+  background:#d6e2ee;vertical-align:-2px;margin-left:2px;
+  animation:kedip 1s steps(1) infinite
+}
+.tentang p{color:#2d3a52;font-size:1.05rem}
+.tentang p+p{margin-top:16px}
+.tentang strong{
+  color:var(--tinta);
+  background:linear-gradient(transparent 62%,rgba(255,106,26,.35) 62%)
+}
+
+/* KEAHLIAN */
+.kisi{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.kotak{
+  background:var(--kartu);border:1px solid var(--garis);
+  border-radius:20px;padding:26px;
+  transition:transform .3s,box-shadow .3s,border-color .3s
+}
+.kotak:hover{
+  transform:translateY(-6px);box-shadow:0 18px 36px rgba(14,23,38,.12);
+  border-color:var(--jingga)
+}
+.kotak h3{
+  font:700 1.1rem var(--isi);letter-spacing:-.02em;margin-bottom:16px;
+  display:flex;align-items:center;gap:10px
+}
+.kotak h3::before{
+  content:"";width:12px;height:12px;border-radius:3px;
+  background:var(--c,var(--jingga));transform:rotate(45deg)
+}
+.kotak ul{list-style:none;display:grid;gap:11px}
+.kotak li{
+  display:grid;grid-template-columns:1fr auto;gap:12px;
+  align-items:center;font-size:.92rem
+}
+.meter{display:flex;gap:3px}
+.meter b{width:14px;height:6px;border-radius:2px;background:var(--garis);transition:background .4s}
+.tampil .meter b.on{
+  background:var(--c,var(--jingga));
+  transition-delay:calc(var(--n)*80ms + 300ms)
+}
+.tanpa-meter li{display:block}
+.tanpa-meter li::before{
+  content:"› ";color:var(--jingga);font-family:var(--mono);font-weight:700
+}
+
+/* TOPOLOGI */
+.topologi{
+  background:var(--kartu);border:1px solid var(--garis);
+  border-radius:24px;padding:28px
+}
+.gulung{overflow-x:auto}
+.topologi svg{display:block;width:100%;min-width:620px;height:auto}
+.topologi .simpul{cursor:pointer;outline:none}
+.topologi .simpul rect{
+  fill:#fff;stroke:var(--tinta);stroke-width:2;
+  transition:fill .25s,stroke .25s
+}
+.topologi .simpul text{
+  font:600 15px var(--isi);fill:var(--tinta);
+  text-anchor:middle;dominant-baseline:central;pointer-events:none
+}
+.topologi .simpul{
+  transition:transform .25s;transform-box:fill-box;transform-origin:center
+}
+.topologi .simpul:hover,.topologi .simpul:focus-visible{transform:translateY(-4px)}
+.topologi .simpul.aktif rect{fill:#fff1e9;stroke:var(--jingga)}
+.topologi .simpul:focus-visible rect{stroke:var(--jingga);stroke-width:3}
+.topologi .link{
+  fill:none;stroke:#b7c4d3;stroke-width:2;
+  stroke-dasharray:6 6;animation:alir 1.2s linear infinite
+}
+@keyframes alir{to{stroke-dashoffset:-12}}
+.info{
+  margin-top:18px;padding:18px 22px;border-radius:14px;
+  background:var(--gelap);color:#d6e2ee;min-height:92px
+}
+.info b{
+  display:block;font:700 1rem var(--mono);
+  color:var(--jingga);margin-bottom:4px
+}
+
+/* PENGALAMAN */
+.log{border-top:2px solid var(--tinta)}
+.entri{
+  display:grid;grid-template-columns:130px 1fr;gap:24px;
+  padding:26px 0;border-bottom:1px solid var(--garis);
+  transition:background .25s,padding .25s
+}
+.entri:hover{background:var(--kartu);padding-left:14px;padding-right:14px}
+.entri .waktu{font:500 .88rem var(--mono);color:var(--jingga);padding-top:4px}
+.entri h3{font:700 1.2rem/1.3 var(--isi);letter-spacing:-.02em}
+.entri .tempat{color:var(--toska);font-weight:600;font-size:.92rem}
+.entri ul{margin:8px 0 0 18px;color:#2d3a52}
+.entri li{margin-top:3px}
+
+/* PROYEK */
+.proyek{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.kartu-p{
+  position:relative;background:var(--kartu);border-radius:20px;
+  padding:30px;overflow:hidden;border:1px solid var(--garis);
+  transition:transform .3s,box-shadow .3s
+}
+.kartu-p::before{
+  content:"";position:absolute;left:0;top:0;height:5px;
+  width:0;background:var(--c);transition:width .5s
+}
+.kartu-p:hover::before{width:100%}
+.kartu-p:hover{transform:translateY(-6px);box-shadow:0 18px 36px rgba(14,23,38,.12)}
+.kartu-p .no{font:700 .8rem var(--mono);color:var(--c);margin-bottom:12px}
+.kartu-p h3{font:700 1.25rem/1.3 var(--isi);letter-spacing:-.02em}
+.kartu-p p{color:var(--redup);margin:8px 0 16px;font-size:.95rem}
+.tag{display:flex;flex-wrap:wrap;gap:6px}
+.tag span{
+  font:500 .75rem var(--mono);padding:3px 11px;
+  border-radius:6px;background:var(--bg)
+}
+
+/* PENDIDIKAN */
+.pend{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.pend .kotak h3::before{display:none}
+.pend .tempat{color:var(--toska);font-weight:600;font-size:.92rem}
+.pend .waktu{font:500 .82rem var(--mono);color:var(--redup)}
+.pend ul{margin:10px 0 0 18px;color:#2d3a52}
+
+/* KONTAK */
+.kontak{
+  max-width:none;margin-top:100px;background:var(--gelap);color:#fff;
+  padding:110px 5vw 40px;text-align:center
+}
+.kontak h2{
+  font:800 clamp(2.2rem,7vw,5.2rem)/1.05 var(--isi);
+  letter-spacing:-.05em;margin-bottom:20px
+}
+.kontak h2 em{font-style:normal;color:var(--jingga)}
+.kontak h2 i{
+  display:inline-block;width:.45em;height:.12em;background:var(--jingga);
+  margin-left:6px;animation:kedip 1s steps(1) infinite
+}
+.kontak p{color:#aab6c6;max-width:46ch;margin:0 auto 30px}
+.surel{
+  display:inline-block;font:700 clamp(1.1rem,3vw,2rem) var(--mono);
+  text-decoration:none;color:#fff;border-bottom:3px solid var(--jingga);
+  padding-bottom:3px;transition:color .2s,transform .3s
+}
+.surel:hover{color:var(--jingga);transform:scale(1.03)}
+.sosmed{margin-top:34px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.kontak .btn{border-color:#fff;color:#fff}
+.kontak .btn:hover{background:#fff;color:var(--gelap)}
+.kontak footer{margin-top:80px;font-size:.85rem;color:#7c8aa0}
+
+/* RESPONSIVE */
+@media (max-width:960px){
+  .hero{grid-template-columns:1fr;padding-top:100px}
+  .sisi-kartu{--tali:150px;order:-1;margin-top:0}
+  .teks{padding-top:0}
+  .dua,.kisi,.proyek,.pend{grid-template-columns:1fr}
+  .kisi{grid-template-columns:1fr 1fr}
+}
+@media (max-width:620px){
+  .bar nav a:nth-child(n+4){display:none}
+  .kisi{grid-template-columns:1fr}
+  .entri{grid-template-columns:1fr;gap:4px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+  .meter b.on{background:var(--c,var(--jingga))}
+}
+@media print{
+  .bar,#jaring,.sisi-kartu .tali,.jepit,.aksi,.lampu,.kode,.topologi{display:none}
+  body{background:#fff}
+  .hero{min-height:0;padding:20px 5vw;display:block}
+  .gantung{animation:none;margin:0 auto 20px}
+  .rv{opacity:1;transform:none}
+  .kontak{background:#fff;color:#000;padding:20px}
+  .kontak h2,.surel,.kontak p{color:#000}
+  section{padding:24px 5vw 0}
+  .terminal{display:none}
+  .tampil .meter b.on,.meter b.on{background:#000}
+}
+</style>
+</head>
+
+<body>
+<header class="bar">
+  <a class="logo" href="#atas"><b>nabila</b>@tkj:~$<i></i></a>
+  <nav aria-label="Navigasi">
+    <a href="#tentang">Tentang</a>
+    <a href="#skill">Keahlian</a>
+    <a href="#proyek">Proyek</a>
+    <a href="#kontak">Kontak</a>
+  </nav>
+</header>
+
+<main>
+<div class="hero" id="atas">
+  <canvas id="jaring" aria-hidden="true"></canvas>
+
+  <div class="teks">
+    <span class="lencana"><i class="led"></i>Terbuka untuk magang &amp; kerja</span>
+    <p class="salam">Halo, saya</p>
+    <h1 id="nama" aria-label="Nabila Julianti">
+      <span>Nabila</span>
+      <span>Julianti</span>
+    </h1>
+    <p class="peran">Teknik Komputer &amp; Jaringan (TKJ)</p>
+    <p class="pengantar">Saya membangun, mengonfigurasi, dan merawat jaringan yang stabil, aman, dan rapi, dari kabel UTP sampai server.</p>
+    <div class="aksi">
+      <a class="btn isi" href="#kontak">Hubungi saya</a>
+      <button class="btn" type="button" onclick="window.print()">Unduh CV (PDF)</button>
+    </div>
+  </div>
+
+  <div class="sisi-kartu">
+    <div class="gantung">
+      <div class="tali" aria-hidden="true"></div>
+      <div class="jepit" aria-hidden="true"></div>
+      <div class="id">
+        <div class="id-atas">
+          <span>TKJ <b>/</b> ID</span>
+          <span>ONLINE</span>
+        </div>
+        <div class="id-isi">
+          <div class="foto">
+            <img src="profile-nabila.jpeg" alt="Foto Nabila Julianti">
+          </div>
+          <h2>Nabila Julianti</h2>
+          <div class="jurusan">Teknik Komputer &amp; Jaringan</div>
+          <div class="lampu" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="kode" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="tentang">
+  <div class="label rv">// tentang</div>
+  <h2 class="judul rv">Jaringan yang rapi dimulai dari dasar yang kuat.</h2>
+  <div class="dua">
+    <div class="terminal rv" aria-hidden="true">
+      <div class="kepala"><i></i><i></i><i></i><span>nabila@tkj:~</span></div>
+      <div id="layar"></div>
+    </div>
+    <div class="tentang rv" style="--d:120ms">
+      <p>Saya siswa jurusan <strong>Teknik Komputer dan Jaringan</strong> yang suka membangun jaringan dari nol. Saya terbiasa dari merakit PC dan crimping kabel UTP sampai konfigurasi <strong>MikroTik, VLAN, routing</strong>, dan server Linux.</p>
+      <p>Saat ada gangguan, saya teliti menelusuri masalahnya langkah demi langkah, lalu mencatat topologi dan konfigurasi supaya mudah dirawat. Saya senang mempelajari teknologi jaringan baru.</p>
+    </div>
+  </div>
+</section>
+
+<section id="skill">
+  <div class="label rv">// keahlian</div>
+  <h2 class="judul rv">Keahlian TKJ</h2>
+  <div class="kisi">
+    <div class="kotak rv" style="--c:var(--jingga)">
+      <h3>Jaringan dasar</h3>
+      <ul>
+        <li data-l="5">Subnetting &amp; VLSM</li>
+        <li data-l="4">VLAN &amp; trunking</li>
+        <li data-l="4">Routing static &amp; OSPF</li>
+        <li data-l="4">Topologi &amp; pengkabelan</li>
+      </ul>
+    </div>
+    <div class="kotak rv" style="--c:var(--toska);--d:80ms">
+      <h3>MikroTik &amp; Cisco</h3>
+      <ul>
+        <li data-l="5">Konfigurasi MikroTik (Winbox)</li>
+        <li data-l="4">DHCP, NAT &amp; firewall</li>
+        <li data-l="4">Hotspot &amp; manajemen bandwidth</li>
+        <li data-l="4">Cisco IOS router &amp; switch</li>
+      </ul>
+    </div>
+    <div class="kotak rv" style="--c:var(--jingga);--d:160ms">
+      <h3>Server Linux</h3>
+      <ul>
+        <li data-l="4">Instalasi Debian</li>
+        <li data-l="4">DNS server (BIND9)</li>
+        <li data-l="4">Web server (Apache/Nginx)</li>
+        <li data-l="3">File server (Samba) &amp; FTP</li>
+      </ul>
+    </div>
+    <div class="kotak rv" style="--c:var(--toska)">
+      <h3>Hardware &amp; instalasi</h3>
+      <ul>
+        <li data-l="5">Rakit &amp; perawatan PC</li>
+        <li data-l="5">Crimping kabel UTP</li>
+        <li data-l="4">Instal OS &amp; aplikasi</li>
+        <li data-l="4">Troubleshooting perangkat</li>
+      </ul>
+    </div>
+    <div class="kotak rv" style="--c:var(--jingga);--d:80ms">
+      <h3>Nirkabel &amp; fiber</h3>
+      <ul>
+        <li data-l="4">Instalasi WiFi &amp; access point</li>
+        <li data-l="4">Penempatan AP (site survey)</li>
+        <li data-l="3">Dasar fiber optic</li>
+        <li data-l="3">Instalasi CCTV dasar</li>
+      </ul>
+    </div>
+    <div class="kotak rv tanpa-meter" style="--c:var(--toska);--d:160ms">
+      <h3>Aplikasi &amp; alat</h3>
+      <ul>
+        <li>Winbox</li>
+        <li>Cisco Packet Tracer</li>
+        <li>Wireshark</li>
+        <li>VirtualBox / VMware</li>
+        <li>PuTTY</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="topologi">
+  <div class="label rv">// topologi</div>
+  <h2 class="judul rv">Alur jaringan yang saya bangun</h2>
+  <div class="topologi rv">
+    <div class="gulung">
+      <svg viewBox="0 0 820 320" role="group" aria-label="Diagram topologi jaringan. Pilih perangkat untuk melihat penjelasan.">
+        <path class="link" d="M165,160 L215,160"/>
+        <path class="link" d="M365,160 L415,160"/>
+        <path class="link" d="M565,160 C600,160 595,60 625,60"/>
+        <path class="link" d="M565,160 L625,160"/>
+        <path class="link" d="M565,160 C600,160 595,260 625,260"/>
+
+        <circle class="paket" r="5" fill="#ff6a1a">
+          <animateMotion dur="1.6s" repeatCount="indefinite" path="M165,160 L215,160"/>
+        </circle>
+        <circle class="paket" r="5" fill="#0fb5a6">
+          <animateMotion dur="1.6s" begin=".5s" repeatCount="indefinite" path="M365,160 L415,160"/>
+        </circle>
+        <circle class="paket" r="5" fill="#ff6a1a">
+          <animateMotion dur="2s" repeatCount="indefinite" path="M565,160 C600,160 595,60 625,60"/>
+        </circle>
+        <circle class="paket" r="5" fill="#0fb5a6">
+          <animateMotion dur="2s" begin=".6s" repeatCount="indefinite" path="M565,160 L625,160"/>
+        </circle>
+        <circle class="paket" r="5" fill="#ff6a1a">
+          <animateMotion dur="2s" begin="1.2s" repeatCount="indefinite" path="M565,160 C600,160 595,260 625,260"/>
+        </circle>
+
+        <g class="simpul" tabindex="0" role="button" data-k="internet">
+          <rect x="15" y="132" width="150" height="56" rx="14"/>
+          <text x="90" y="160">Internet / ISP</text>
+        </g>
+        <g class="simpul aktif" tabindex="0" role="button" data-k="router">
+          <rect x="215" y="132" width="150" height="56" rx="14"/>
+          <text x="290" y="160">Router MikroTik</text>
+        </g>
+        <g class="simpul" tabindex="0" role="button" data-k="switch">
+          <rect x="415" y="132" width="150" height="56" rx="14"/>
+          <text x="490" y="160">Switch VLAN</text>
+        </g>
+        <g class="simpul" tabindex="0" role="button" data-k="ap">
+          <rect x="625" y="32" width="150" height="56" rx="14"/>
+          <text x="700" y="60">Access Point</text>
+        </g>
+        <g class="simpul" tabindex="0" role="button" data-k="pc">
+          <rect x="625" y="132" width="150" height="56" rx="14"/>
+          <text x="700" y="160">PC Klien</text>
+        </g>
+        <g class="simpul" tabindex="0" role="button" data-k="server">
+          <rect x="625" y="232" width="150" height="56" rx="14"/>
+          <text x="700" y="260">Server Linux</text>
+        </g>
+      </svg>
+    </div>
+    <div class="info" id="info" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="pengalaman">
+  <div class="label rv">// riwayat</div>
+  <h2 class="judul rv">Pengalaman praktik</h2>
+  <div class="log rv">
+    <div class="entri">
+      <div class="waktu">[2025]</div>
+      <div>
+        <h3>PKL Teknisi Jaringan</h3>
+        <div class="tempat">Nama Perusahaan</div>
+        <ul>
+          <li>Memasang dan mengonfigurasi jaringan kantor, termasuk crimping dan penataan kabel.</li>
+          <li>Mengatur router MikroTik, DHCP, dan access point WiFi.</li>
+          <li>Menelusuri dan memperbaiki gangguan koneksi pengguna.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="entri">
+      <div class="waktu">[2024]</div>
+      <div>
+        <h3>Proyek Jaringan Lab Komputer</h3>
+        <div class="tempat">Sekolah</div>
+        <ul>
+          <li>Merancang pembagian IP dan VLAN untuk beberapa ruang lab.</li>
+          <li>Merakit dan memasang PC serta menginstal sistem operasinya.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="proyek">
+  <div class="label rv">// proyek</div>
+  <h2 class="judul rv">Proyek pilihan</h2>
+  <div class="proyek">
+    <article class="kartu-p rv" style="--c:var(--jingga)">
+      <div class="no">01</div>
+      <h3>Jaringan Sekolah dengan VLAN</h3>
+      <p>Memisahkan jaringan guru, siswa, dan lab komputer dengan MikroTik dan switch managed.</p>
+      <div class="tag"><span>MikroTik</span><span>VLAN</span><span>DHCP</span></div>
+    </article>
+    <article class="kartu-p rv" style="--c:var(--toska);--d:80ms">
+      <div class="no">02</div>
+      <h3>Hotspot dengan Voucher</h3>
+      <p>Hotspot WiFi dengan login voucher dan batas bandwidth untuk tiap pengguna.</p>
+      <div class="tag"><span>Hotspot</span><span>Queue</span><span>Winbox</span></div>
+    </article>
+    <article class="kartu-p rv" style="--c:var(--toska)">
+      <div class="no">03</div>
+      <h3>Server Debian: DNS &amp; Web</h3>
+      <p>Membangun server Debian dengan DNS, web server, dan akses lewat nama domain lokal.</p>
+      <div class="tag"><span>Debian</span><span>BIND9</span><span>Apache</span></div>
+    </article>
+    <article class="kartu-p rv" style="--c:var(--jingga);--d:80ms">
+      <div class="no">04</div>
+      <h3>Instalasi Lab Komputer</h3>
+      <p>Merakit PC, memasang kabel UTP, dan menyiapkan komputer agar siap dipakai belajar.</p>
+      <div class="tag"><span>Rakit PC</span><span>UTP</span><span>Instal OS</span></div>
+    </article>
+  </div>
+</section>
+
+<section id="pendidikan">
+  <div class="label rv">// pendidikan</div>
+  <h2 class="judul rv">Pendidikan &amp; sertifikat</h2>
+  <div class="pend">
+    <div class="kotak rv">
+      <div class="waktu">2022 – 2025</div>
+      <h3>SMK Teknik Komputer dan Jaringan</h3>
+      <div class="tempat">Nama Sekolah</div>
+    </div>
+    <div class="kotak rv" style="--d:80ms">
+      <div class="waktu">Sertifikat</div>
+      <h3>Pelatihan &amp; kompetensi</h3>
+      <ul>
+        <li>Nama Sertifikat Jaringan</li>
+        <li>Nama Pelatihan MikroTik</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="kontak" class="kontak">
+  <h2 class="rv">Ayo terhubung<i></i></h2>
+  <p class="rv">Butuh teknisi jaringan atau ingin ngobrol soal TKJ? Kirim pesan saja, saya senang berkenalan.</p>
+  <a class="surel rv" href="mailto:nabila.julianti@email.com">nabila.julianti@email.com</a>
+  <div class="sosmed rv">
+    <a class="btn" href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" href="https://linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn" href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a>
+  </div>
+  <footer>© 2026 Nabila Julianti</footer>
+</section>
+</main>
+
+<script>
+const kurang = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ANIMASI NAMA */
+(function(){
+  const baris = [...document.querySelectorAll('#nama span')];
+  const asli = baris.map(b => b.textContent);
+  const set = '01#/\\<>_$%&';
+  let aktif = false;
+
+  function acak(){
+    if (aktif) return;
+    aktif = true;
+    let t = 0;
+    const id = setInterval(() => {
+      baris.forEach((b, i) => {
+        b.textContent = asli[i].split('').map((c, j) =>
+          j < t - i * 2 ? c : set[Math.floor(Math.random()*set.length)]
+        ).join('');
+      });
+      t += .6;
+      if (t > asli[1].length + 4) {
+        clearInterval(id);
+        baris.forEach((b,i) => b.textContent = asli[i]);
+        aktif = false;
+      }
+    }, 40);
+  }
+
+  if (!kurang) {
+    acak();
+    document.getElementById('nama').addEventListener('mouseenter', acak);
+  }
+})();
+
+/* ANIMASI JARINGAN HERO */
+(function(){
+  const cv = document.getElementById('jaring');
+  const c = cv.getContext('2d');
+  let W, H, N = [], m = {x:-999,y:-999};
+
+  function ukur(){
+    const r = cv.parentElement.getBoundingClientRect();
+    const d = devicePixelRatio || 1;
+    W = r.width;
+    H = r.height;
+    cv.width = W*d;
+    cv.height = H*d;
+    c.setTransform(d,0,0,d,0,0);
+
+    const n = Math.min(80,Math.round(W*H/16000));
+    N = Array.from({length:n},()=>({
+      x:Math.random()*W,
+      y:Math.random()*H,
+      vx:(Math.random()-.5)*.45,
+      vy:(Math.random()-.5)*.45,
+      t:Math.random()<.15
+    }));
+
+    if(kurang) gambar();
+  }
+
+  function gambar(){
+    c.clearRect(0,0,W,H);
+
+    for(let i=0;i<N.length;i++){
+      const a=N[i];
+
+      for(let j=i+1;j<N.length;j++){
+        const b=N[j];
+        const d=Math.hypot(a.x-b.x,a.y-b.y);
+
+        if(d<130){
+          c.strokeStyle=`rgba(14,23,38,${(1-d/130)*.22})`;
+          c.lineWidth=1;
+          c.beginPath();
+          c.moveTo(a.x,a.y);
+          c.lineTo(b.x,b.y);
+          c.stroke();
+        }
+      }
+
+      const dm=Math.hypot(a.x-m.x,a.y-m.y);
+      if(dm<170){
+        c.strokeStyle=`rgba(255,106,26,${(1-dm/170)*.8})`;
+        c.lineWidth=1.5;
+        c.beginPath();
+        c.moveTo(a.x,a.y);
+        c.lineTo(m.x,m.y);
+        c.stroke();
+      }
+    }
+
+    for(const a of N){
+      c.fillStyle=a.t?'#0fb5a6':'rgba(14,23,38,.5)';
+      c.beginPath();
+      c.arc(a.x,a.y,a.t?3.4:2.2,0,7);
+      c.fill();
+    }
+  }
+
+  function jalan(){
+    for(const a of N){
+      a.x+=a.vx;
+      a.y+=a.vy;
+      if(a.x<0||a.x>W)a.vx*=-1;
+      if(a.y<0||a.y>H)a.vy*=-1;
+    }
+    gambar();
+    requestAnimationFrame(jalan);
+  }
+
+  addEventListener('resize',ukur);
+  cv.parentElement.addEventListener('mousemove',e=>{
+    const r=cv.getBoundingClientRect();
+    m.x=e.clientX-r.left;
+    m.y=e.clientY-r.top;
+  });
+  cv.parentElement.addEventListener('mouseleave',()=>{
+    m.x=m.y=-999;
+  });
+
+  ukur();
+  if(!kurang)jalan();
+})();
+
+/* TERMINAL MENGETIK */
+(function(){
+  const layar=document.getElementById('layar');
+  const skrip=[
+    ['p','ping 192.168.10.1'],
+    ['r','64 bytes from 192.168.10.1: time=1 ms'],
+    ['r','64 bytes from 192.168.10.1: time=1 ms'],
+    ['p','/ip address print'],
+    ['r','0  192.168.10.1/24   ether2   LAN'],
+    ['p','/interface vlan print'],
+    ['r','vlan10-guru   id=10   ether2'],
+    ['r','vlan20-siswa  id=20   ether2'],
+    ['p','traceroute 8.8.8.8'],
+    ['r','1  192.168.10.1   1 ms'],
+    ['r','2  10.10.0.1      3 ms'],
+    ['ok','Konektivitas OK ✓']
+  ];
+
+  const tulis=(kelas,teks)=>{
+    const d=document.createElement('div');
+    d.className=kelas;
+    d.textContent=teks;
+    layar.appendChild(d);
+    layar.scrollTop=layar.scrollHeight;
+    return d;
+  };
+
+  if(kurang){
+    skrip.forEach(([k,t])=>tulis(k==='p'?'p':k,(k==='p'?'$ ':'')+t));
+    return;
+  }
+
+  const tunda=ms=>new Promise(r=>setTimeout(r,ms));
+
+  (async function putar(){
+    while(true){
+      layar.textContent='';
+
+      for(const [k,t] of skrip){
+        if(k==='p'){
+          const d=tulis('p k','$ ');
+          for(const ch of t){
+            d.firstChild.textContent+=ch;
+            await tunda(45);
+          }
+          d.classList.remove('k');
+          await tunda(350);
+        }else{
+          tulis(k,t);
+          await tunda(260);
+        }
+      }
+
+      await tunda(3200);
+    }
+  })();
+})();
+
+/* METER KEAHLIAN */
+document.querySelectorAll('.kotak li[data-l]').forEach(li=>{
+  const l=+li.dataset.l;
+  const m=document.createElement('span');
+  m.className='meter';
+  m.setAttribute('aria-label','Level '+l+' dari 5');
+
+  for(let i=0;i<5;i++){
+    const b=document.createElement('b');
+    if(i<l){
+      b.className='on';
+      b.style.setProperty('--n',i);
+    }
+    m.appendChild(b);
+  }
+
+  li.appendChild(m);
+});
+
+/* ANIMASI SCROLL */
+const po=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){
+    e.target.classList.add('tampil');
+    po.unobserve(e.target);
+  }
+}),{threshold:.12});
+
+document.querySelectorAll('.rv').forEach(el=>po.observe(el));
+
+/* TOPOLOGI INTERAKTIF */
+const data={
+  internet:[
+    'Internet / ISP',
+    'Sumber koneksi dari penyedia layanan internet yang masuk ke router.'
+  ],
+  router:[
+    'Router MikroTik',
+    'Mengatur IP address, DHCP server, NAT, routing, dan firewall untuk seluruh jaringan.'
+  ],
+  switch:[
+    'Switch VLAN',
+    'Membagi jaringan menjadi beberapa VLAN dan menghubungkan perangkat lewat kabel UTP.'
+  ],
+  ap:[
+    'Access Point WiFi',
+    'Memancarkan sinyal WiFi yang penempatannya diatur agar jangkauan merata.'
+  ],
+  pc:[
+    'PC Klien',
+    'Mendapat IP otomatis dari DHCP lalu diuji koneksinya dengan ping dan traceroute.'
+  ],
+  server:[
+    'Server Linux',
+    'Server Debian untuk DNS, web server, dan layanan jaringan lainnya.'
+  ]
+};
+
+const info=document.getElementById('info');
+const simpul=document.querySelectorAll('.simpul');
+
+const pilih=g=>{
+  simpul.forEach(s=>s.classList.toggle('aktif',s===g));
+  const [j,d]=data[g.dataset.k];
+  info.innerHTML='';
+  const b=document.createElement('b');
+  b.textContent=j;
+  info.append(b,d);
+};
+
+simpul.forEach(g=>{
+  g.addEventListener('click',()=>pilih(g));
+  g.addEventListener('keydown',e=>{
+    if(e.key==='Enter'||e.key===' '){
+      e.preventDefault();
+      pilih(g);
+    }
+  });
+});
+
+pilih(document.querySelector('.simpul.aktif'));
+
+if(kurang){
+  document.querySelectorAll('.paket').forEach(p=>p.remove());
+}
+</script>
+</body>
+</html>
